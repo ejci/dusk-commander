@@ -7,6 +7,8 @@ What runs where:
 
 - `cargo xtask bundle --release` builds `target/release/Dusk Commander.app`, with the license notices of
   every dependency in `Contents/Resources/ThirdPartyLicenses.txt`.
+  On a Mac with a Developer ID certificate it also signs the build with it (no notarization), so macOS
+  keeps privacy permissions such as Local Network across rebuilds; set `DUSKC_NO_SIGN=1` to skip that.
 - [`packaging/sign-and-notarize.sh`](../packaging/sign-and-notarize.sh) signs the app with the hardened
   runtime and the entitlements in [`packaging/entitlements.plist`](../packaging/entitlements.plist),
   notarizes it and staples the ticket. CI, the release workflow and you (by hand) all use it.

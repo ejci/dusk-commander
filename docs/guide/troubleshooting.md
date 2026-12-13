@@ -60,6 +60,7 @@ The quickest test is to run `ssh` with the same host in Terminal. If it fails th
 
 - **Could not resolve hostname**: the host name or alias is misspelled, or isn't in `~/.ssh/config`.
 - **Permission denied (publickey…)**: the server didn't accept any of your keys. Check that the key is loaded in your SSH agent (`ssh-add -l`) or named with `IdentityFile` in `~/.ssh/config`.
+- **connect to host … Undefined error: 0** (while the same `ssh` works in Terminal): macOS is blocking Dusk Commander from the local network. Turn on **Dusk Commander** in System Settings → Privacy & Security → Local Network, then try again. macOS asks the first time Dusk Commander reaches a device on your network; if you clicked **Don't Allow**, this switch is where to change it.
 - **Host key verification failed**: the server's key is different from the one in `~/.ssh/known_hosts`. Dusk Commander never skips this check. Find out why the key changed before you remove the old entry with `ssh-keygen -R <host>`.
 
 When `ssh` needs a password or a key passphrase, Dusk Commander shows a "Sign in to …" dialog and passes your answer to `ssh`. A server it hasn't seen before shows a "New host key for …" dialog with the key's fingerprint. Click **Trust and Connect** only if you expect that fingerprint.

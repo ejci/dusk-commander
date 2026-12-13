@@ -45,6 +45,7 @@ pub fn run(release: bool) -> Result<(), String> {
   <key>CFBundleVersion</key><string>{version}</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>NSHighResolutionCapable</key><true/>
+  <key>NSLocalNetworkUsageDescription</key><string>Dusk Commander connects to SFTP servers and container engines on your local network.</string>
   <key>NSAppleEventsUsageDescription</key><string>Dusk Commander asks Finder to open Get Info windows for the items you choose.</string>
   <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
 </dict>
@@ -52,6 +53,7 @@ pub fn run(release: bool) -> Result<(), String> {
 "#
     );
     std::fs::write(app.join("Info.plist"), plist).map_err(|e| e.to_string())?;
+    sign_locally(&target.join("Dusk Commander.app"));
     register(&target.join("Dusk Commander.app"));
     println!("{}", target.join("Dusk Commander.app").display());
     Ok(())
@@ -86,6 +88,40 @@ fn make_icns(svg: &Path, target: &Path, out: &Path) -> Result<(), String> {
 
 /// Tells LaunchServices the bundle changed. Rebuilding replaces it in place, and without
 /// this the Dock and Finder keep showing what they cached for the path (such as no icon).
+/// Signs a local build with the Mac's Developer ID certificate, when there is one, so macOS
+/// treats every rebuild as the same app: privacy permissions such as Local Network (which macOS
+/// grants only to apps with a real signature; without it, SFTP to hosts on the LAN fails with
+/// "Undefined error: 0") and Full Disk Access survive rebuilds. No timestamp and no notarization:
+/// release builds go through `packaging/sign-and-notarize.sh`. Elsewhere (CI, contributors) the
+/// linker's ad-hoc signature stays. `DUSKC_NO_SIGN=1` skips it.
+fn sign_locally(app: &Path) {
+    if std::env::var_os("DUSKC_NO_SIGN").is_some() || std::env::var_os("CI").is_some() {
+        return;
+    }
+    let Ok(out) = Command::new("security").args(["find-identity", "-v", "-p", "codesigning"]).output() else {
+        return;
+    };
+    let identities = String::from_utf8_lossy(&out.stdout);
+    let Some(identity) = identities
+        .lines()
+        .filter_map(|l| l.split('"').nth(1))
+        .find(|name| name.starts_with("Developer ID Application:"))
+    else {
+        return;
+    };
+    let signed = exec(
+        Command::new("codesign")
+            .args(["--force", "--options", "runtime", "--timestamp=none", "--entitlements"])
+            .arg("packaging/entitlements.plist")
+            .args(["--sign", identity])
+            .arg(app),
+    );
+    match signed {
+        Ok(()) => println!("signed with {identity}"),
+        Err(e) => eprintln!("xtask: could not sign {} (left ad-hoc): {e}", app.display()),
+    }
+}
+
 fn register(app: &Path) {
     const LSREGISTER: &str =
         "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister";
