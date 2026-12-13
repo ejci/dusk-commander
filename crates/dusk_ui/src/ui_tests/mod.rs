@@ -288,17 +288,28 @@ impl Ui {
     }
 
     /// Moves the active pane's cursor to `name` (by keys, as a user would).
+    ///
+    /// A listing that arrives meanwhile (a file watcher's refresh after the test changed the
+    /// folder) can put the cursor back on the item it remembers, so it tries again a few times.
     pub fn cursor_to(&mut self, name: &str) -> &mut Self {
-        let rows = self.probe().active().rows.clone();
-        let ix = rows.iter().position(|r| r == name).unwrap_or_else(|| panic!("{name} not in {rows:?}"));
-        self.keys("home");
-        // Row 0 is `..` in a subfolder.
-        let parent = self.probe().active().on_parent;
-        let steps = ix + usize::from(parent);
-        for _ in 0..steps {
-            self.keys("down");
+        let mut at = None;
+        for _ in 0..5 {
+            let rows = self.probe().active().rows.clone();
+            let ix = rows.iter().position(|r| r == name).unwrap_or_else(|| panic!("{name} not in {rows:?}"));
+            self.keys("home");
+            // Row 0 is `..` in a subfolder.
+            let parent = self.probe().active().on_parent;
+            let steps = ix + usize::from(parent);
+            for _ in 0..steps {
+                self.keys("down");
+            }
+            self.settle();
+            at = self.probe().active().cursor.clone();
+            if at.as_deref() == Some(name) {
+                return self;
+            }
+            std::thread::sleep(Duration::from_millis(50));
         }
-        let at = self.probe().active().cursor.clone();
         assert_eq!(at.as_deref(), Some(name), "cursor_to({name})");
         self
     }
