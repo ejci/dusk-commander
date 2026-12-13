@@ -1,0 +1,13 @@
+# Project views: scripts and dependencies.
+left Projects/lumen
+right Downloads
+size 1280x800
+appearance dark
+
+idle
+keys cmd-k p
+idle
+snapshot scripts
+keys escape cmd-k e
+idle
+snapshot dependencies

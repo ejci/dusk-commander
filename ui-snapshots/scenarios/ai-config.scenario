@@ -1,0 +1,7 @@
+# AI Config Inspector over the pnpm project, with a global CLAUDE.md in the fixture home.
+left web
+right files
+
+keys cmd-k i
+idle
+snapshot view

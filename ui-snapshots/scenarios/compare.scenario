@@ -1,0 +1,10 @@
+# Side-by-side file compare, then folder compare, between two similar folders.
+left files
+right files-b
+
+keys down down down tab down down down tab cmd-k f
+idle
+snapshot files
+keys escape cmd-k c
+idle
+snapshot folders

@@ -1,0 +1,51 @@
+[package]
+name = "dusk_core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+zeroize.workspace = true
+blake3.workspace = true
+similar.workspace = true
+unicode-normalization.workspace = true
+regex.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+dusk_vfs.workspace = true
+tokio = { workspace = true, features = ["process", "net"] }
+tracing.workspace = true
+dusk_macos.workspace = true
+libc.workspace = true
+plist.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+pulldown-cmark.workspace = true
+nucleo-matcher.workspace = true
+bytes.workspace = true
+ignore.workspace = true
+grep-searcher.workspace = true
+grep-regex.workspace = true
+grep-matcher.workspace = true
+# Syntax highlighting for the Detail tab's code preview (SPEC §2.1).
+tree-sitter = "0.27"
+tree-sitter-highlight = "0.27"
+tree-sitter-rust = "0.24"
+tree-sitter-javascript = "0.25"
+tree-sitter-typescript = "0.23"
+tree-sitter-python = "0.25"
+tree-sitter-json = "0.24"
+tree-sitter-bash = "0.25"
+tree-sitter-go = "0.25"
+tree-sitter-c = "0.24"
+tree-sitter-css = "0.25"
+tree-sitter-html = "0.23"
+tree-sitter-toml-ng = "0.7"
+tree-sitter-yaml = "0.7"
+portable-pty = "0.9"
+alacritty_terminal = "0.26"
+
+[dev-dependencies]
+tempfile.workspace = true
+tar.workspace = true
+async-trait.workspace = true

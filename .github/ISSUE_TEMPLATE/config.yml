@@ -1,0 +1,9 @@
+# Blank issues stay enabled: Help → Report a Bug… in the app opens a prefilled blank issue.
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/ejci/dusk-commander/security/advisories/new
+    about: Report vulnerabilities privately, not in a public issue.
+  - name: User guide
+    url: https://github.com/ejci/dusk-commander/blob/main/docs/README.md
+    about: How every feature works, with all shortcuts and settings.

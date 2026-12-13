@@ -1,0 +1,10 @@
+# Project views over the pnpm project: dependencies and scripts.
+left web
+right files
+
+keys cmd-k e
+idle
+snapshot dependencies
+keys escape cmd-k p
+idle
+snapshot scripts

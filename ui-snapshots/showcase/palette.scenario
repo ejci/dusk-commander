@@ -1,0 +1,10 @@
+# The Command Palette, as it opens.
+left Projects/lumen
+right Downloads
+size 1280x800
+appearance dark
+
+idle
+keys cmd-shift-p
+idle
+snapshot palette

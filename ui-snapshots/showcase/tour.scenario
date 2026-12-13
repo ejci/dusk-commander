@@ -1,0 +1,63 @@
+# The README's animated tour. Each snapshot is one frame of docs/images/tour.gif; the number after
+# the underscore is how long it stays on screen, in hundredths of a second.
+left Projects/lumen
+right Downloads
+size 1280x800
+appearance dark
+
+idle
+snapshot 01_200
+
+# Previews follow the cursor in the other pane.
+keys down down down down enter
+idle
+keys down enter
+idle
+keys down cmd-shift-v
+idle
+snapshot 02_250
+keys down
+idle
+snapshot 03_150
+
+# Git changes with a diff, then the history.
+keys cmd-k g
+idle
+keys down down
+idle
+snapshot 04_300
+keys 2
+idle
+snapshot 05_250
+keys escape
+idle
+
+# Everything is in the Command Palette.
+keys cmd-up cmd-up
+idle
+keys cmd-shift-p
+idle
+snapshot 06_70
+type g
+idle
+snapshot 07_20
+type i
+idle
+snapshot 08_20
+type t
+idle
+snapshot 09_180
+keys escape
+idle
+
+# Dependencies with declared, locked and installed versions.
+keys cmd-k e
+idle
+snapshot 10_250
+keys escape
+idle
+
+# Copy as LLM Context, with a token budget.
+keys space cmd-shift-c
+idle
+snapshot 11_300

@@ -1,0 +1,12 @@
+# The first picture again, in light appearance.
+
+left Projects/lumen
+right Downloads
+size 1280x800
+appearance light
+
+idle
+keys down down down down down down space space down down down down
+keys cmd-shift-v
+idle
+snapshot window

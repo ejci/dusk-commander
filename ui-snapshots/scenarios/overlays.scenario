@@ -1,0 +1,14 @@
+# Command palette, Go to Location and Quick Select.
+left files
+right web
+
+keys cmd-shift-p
+type new
+snapshot palette
+keys escape cmd-shift-g
+type /tmp/duskc-ui-snapshots/fx/w
+wait 500
+snapshot go-to-location
+keys escape cmd-f
+type a
+snapshot quick-select

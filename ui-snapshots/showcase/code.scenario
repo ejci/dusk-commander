@@ -1,0 +1,14 @@
+# Syntax-highlighted preview of a source file.
+left Projects/lumen
+right Downloads
+size 1280x800
+appearance dark
+
+idle
+keys down down down down enter
+idle
+keys down enter
+idle
+keys down cmd-shift-v
+idle
+snapshot preview

@@ -1,0 +1,8 @@
+# Docker view with one engine that doesn't answer.
+left files
+right web
+
+keys cmd-k d
+idle
+wait 1000
+snapshot dead-engine

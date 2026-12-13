@@ -1,0 +1,59 @@
+name: Bug report
+description: Something doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tip: **Help → Report a Bug…** in the app fills in your versions for you.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a folder with …
+        2. Press …
+        3. …
+  - type: input
+    id: app-version
+    attributes:
+      label: Dusk Commander version
+      description: Dusk Commander → About Dusk Commander
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      placeholder: "15.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: location
+    attributes:
+      label: Where
+      description: What kind of location was the pane showing?
+      multiple: true
+      options:
+        - Local folder
+        - Archive
+        - SFTP
+        - Docker
+        - Git view
+        - Other view or dialog
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log or screenshot
+      description: >-
+        The log is in ~/Library/Logs/Dusk Commander. Please check it for paths or host names you'd
+        rather not share before pasting.
+      render: text

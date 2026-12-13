@@ -1,0 +1,10 @@
+# Build-folder cleanup over all projects.
+left Projects
+right Downloads
+size 1280x800
+appearance dark
+
+idle
+keys cmd-k x
+idle
+snapshot cleanup

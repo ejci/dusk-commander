@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <defs>
+    <linearGradient id="fb2d-rp" x1="720" y1="100" x2="720" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2C59"/>
+      <stop offset="100%" stop-color="#111A38"/>
+    </linearGradient>
+    <clipPath id="fb2d-clip">
+      <path d="M 356,100 L 668,100 C 864,100 924,160 924,356 L 924,668 C 924,864 864,924 668,924 L 356,924 C 160,924 100,864 100,668 L 100,356 C 100,160 160,100 356,100 Z"/>
+    </clipPath>
+    <filter id="fb2d-shadow" x="60" y="72" width="904" height="908" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+  <g filter="url(#fb2d-shadow)">
+    <g clip-path="url(#fb2d-clip)">
+      <rect x="100" y="100" width="409" height="824" fill="#F0D8B8"/>
+      <rect x="509" y="100" width="6" height="824" fill="#141829"/>
+      <rect x="515" y="100" width="409" height="824" fill="url(#fb2d-rp)"/>
+    </g>
+  </g>
+  <path d="M 356,100.75 L 668,100.75 C 863.25,100.75 923.25,160.75 923.25,356 L 923.25,668 C 923.25,863.25 863.25,923.25 668,923.25 L 356,923.25 C 160.75,923.25 100.75,863.25 100.75,668 L 100.75,356 C 100.75,160.75 160.75,100.75 356,100.75 Z" stroke="#36426B" stroke-width="1.5"/>
+
+  <rect x="192" y="364" width="224" height="58" rx="29" fill="#DC6133"/>
+  <rect x="192" y="483" width="224" height="58" rx="29" fill="#BA9D78"/>
+  <rect x="192" y="602" width="224" height="58" rx="29" fill="#BA9D78"/>
+  <rect x="608" y="364" width="224" height="58" rx="29" fill="#6378B5"/>
+  <rect x="608" y="483" width="224" height="58" rx="29" fill="#6378B5"/>
+  <rect x="608" y="602" width="224" height="58" rx="29" fill="#6378B5"/>
+</svg>

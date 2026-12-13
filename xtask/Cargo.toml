@@ -1,0 +1,12 @@
+[package]
+name = "xtask"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Already in the lockfile through GPUI: reads and writes UI snapshot pictures.
+png = "0.17"
+# Also already in the lockfile: the animated tour in the README.
+gif = "0.14"

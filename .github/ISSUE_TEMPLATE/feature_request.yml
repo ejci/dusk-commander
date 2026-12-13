@@ -1,0 +1,21 @@
+name: Feature request
+description: An idea for something Dusk Commander could do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The task or problem, rather than the solution. What do you do today instead?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could Dusk Commander help?
+  - type: markdown
+    attributes:
+      value: |
+        Some things are out of scope by design: a third pane, writing to Git repositories,
+        running package installs or updates, and Linux or Windows versions.
+        [CONTRIBUTING.md](https://github.com/ejci/dusk-commander/blob/main/CONTRIBUTING.md#ground-rules) explains why.

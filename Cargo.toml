@@ -1,0 +1,77 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "xtask"]
+default-members = ["crates/*", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+authors = ["Miroslav Magda"]
+repository = "https://github.com/ejci/dusk-commander"
+publish = false
+
+[workspace.dependencies]
+# GPUI source decided in M1: Zed's `gpui` from crates.io, pinned exactly (SPEC §5, M1 risk spike).
+gpui = { version = "=0.2.2", default-features = false, features = ["font-kit"] }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "fs", "io-util", "time", "macros"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+async-trait = "0.1"
+# Read-only Git (SPEC §2.4): no network, no write features.
+gix = { version = "0.91", default-features = false, features = ["sha1", "status", "revision", "blob-diff", "index", "dirwalk", "excludes", "attributes", "parallel", "max-performance"] }
+bytes = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tempfile = "3"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", features = ["NSString", "NSURL", "NSArray", "NSGeometry", "NSObject", "NSFileManager", "NSError", "NSData", "NSDictionary", "NSAutoreleasePool"] }
+objc2-app-kit = { version = "0.3", features = ["NSWorkspace", "NSApplication", "NSResponder", "NSView", "NSEvent", "NSImage", "NSPasteboard", "NSDragging", "NSDraggingItem", "NSDraggingSession", "NSScreen", "NSPasteboardItem", "NSBitmapImageRep", "NSImageRep", "NSGraphicsContext", "NSGraphics", "NSPanel", "NSWindow", "NSRunningApplication", "block2", "objc2-uniform-type-identifiers"] }
+objc2-uniform-type-identifiers = { version = "0.3", features = ["UTType"] }
+objc2-quick-look-ui = { version = "0.3", features = ["QLPreviewPanel", "QLPreviewItem", "objc2-app-kit"] }
+raw-window-handle = "0.6"
+notify = { version = "9", default-features = false, features = ["macos_fsevent"] }
+libc = "0.2"
+plist = "1"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+toml_edit = "0.25"
+serde_ignored = "0.1"
+serde_json = "1"
+nucleo-matcher = "0.3"
+pulldown-cmark = { version = "0.13", default-features = false }
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs", "deflate64", "bzip2", "zstd", "lzma", "xz", "aes-crypto"] }
+tar = "0.4"
+sevenz-rust2 = { version = "0.28", default-features = false, features = ["aes256", "bzip2", "ppmd"] }
+zeroize = "1"
+blake3 = "1"
+similar = "2"
+unicode-normalization = "0.1"
+openssh-sftp-client = "0.15"
+futures-core = "0.3"
+futures-util = "0.3"
+bollard = "0.22"
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+zstd = "0.14"
+ignore = "0.4"
+grep-searcher = "0.1"
+grep-regex = "0.1"
+grep-matcher = "0.1"
+regex = "1"
+
+dusk_core = { path = "crates/dusk_core" }
+dusk_vfs = { path = "crates/dusk_vfs" }
+dusk_docker = { path = "crates/dusk_docker" }
+dusk_git = { path = "crates/dusk_git" }
+dusk_ui = { path = "crates/dusk_ui" }
+dusk_macos = { path = "crates/dusk_macos" }
+dusk_config = { path = "crates/dusk_config" }
+dusk_ai = { path = "crates/dusk_ai" }
+dusk_projects = { path = "crates/dusk_projects" }
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 4

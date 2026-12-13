@@ -1,0 +1,13 @@
+# The questions asked before copying, deleting and making a folder. Nothing is confirmed.
+left files
+right web
+
+keys down down space down space
+snapshot selection
+keys f5
+snapshot copy
+keys escape cmd-alt-backspace
+snapshot delete-permanently
+keys escape f7
+snapshot new-folder
+keys escape

@@ -1,0 +1,30 @@
+[package]
+name = "dusk_ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+zeroize.workspace = true
+gpui.workspace = true
+dusk_core.workspace = true
+dusk_vfs.workspace = true
+dusk_docker.workspace = true
+dusk_git.workspace = true
+bollard.workspace = true
+futures-util.workspace = true
+tracing.workspace = true
+raw-window-handle.workspace = true
+unicode-segmentation = "1"
+tokio.workspace = true
+dusk_config.workspace = true
+dusk_ai.workspace = true
+dusk_projects.workspace = true
+nucleo-matcher.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[dev-dependencies]
+# gpui's headless test platform: windows without a screen, simulated keystrokes (UI tests).
+gpui = { workspace = true, features = ["test-support"] }
+tempfile.workspace = true

@@ -1,0 +1,11 @@
+# Both panes on the fixture folders, then a preview over the right pane.
+left files
+right web
+size 1100x700
+appearance dark
+
+idle
+snapshot start
+keys down down down cmd-shift-v
+idle
+snapshot preview

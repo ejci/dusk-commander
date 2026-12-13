@@ -1,0 +1,11 @@
+# Help → Report a Bug… with a crash report and log problems to offer.
+left files
+right web
+
+keys cmd-shift-p
+type report a bug
+keys enter
+wait 600
+type Copy stops at 99%
+snapshot dialog
+keys escape

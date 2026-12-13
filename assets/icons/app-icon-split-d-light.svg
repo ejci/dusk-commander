@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <defs>
+    <linearGradient id="fb5l-bg" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3C50A0"/>
+      <stop offset="100%" stop-color="#212E63"/>
+    </linearGradient>
+    <filter id="fb5l-shadow" x="60" y="72" width="904" height="908" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#070A12" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <g filter="url(#fb5l-shadow)">
+    <path d="M 356,100 L 668,100 C 864,100 924,160 924,356 L 924,668 C 924,864 864,924 668,924 L 356,924 C 160,924 100,864 100,668 L 100,356 C 100,160 160,100 356,100 Z" fill="url(#fb5l-bg)"/>
+  </g>
+  <path d="M 356,100.75 L 668,100.75 C 863.25,100.75 923.25,160.75 923.25,356 L 923.25,668 C 923.25,863.25 863.25,923.25 668,923.25 L 356,923.25 C 160.75,923.25 100.75,863.25 100.75,668 L 100.75,356 C 100.75,160.75 160.75,100.75 356,100.75 Z" stroke="#5368BD" stroke-width="1.5"/>
+
+  <path d="M 244,172 L 464,172 C 476,172 486,182 486,194 L 486,830 C 486,842 476,852 464,852 L 244,852 C 206,852 176,822 176,784 L 176,240 C 176,202 206,172 244,172 Z" fill="#F9F7F3"/>
+  <rect x="244" y="376" width="174" height="50" rx="25" fill="#F2994A"/>
+  <rect x="244" y="487" width="174" height="50" rx="25" fill="#AEB8D4"/>
+  <rect x="244" y="598" width="174" height="50" rx="25" fill="#AEB8D4"/>
+
+  <path d="M 560,172 L 592,172 C 752,172 856,302 856,512 C 856,722 752,852 592,852 L 560,852 C 548,852 538,842 538,830 L 538,194 C 538,182 548,172 560,172 Z" fill="#7084CB"/>
+  <rect x="594" y="376" width="160" height="50" rx="25" fill="#C7D2F2"/>
+  <rect x="594" y="487" width="184" height="50" rx="25" fill="#C7D2F2"/>
+  <rect x="594" y="598" width="160" height="50" rx="25" fill="#C7D2F2"/>
+</svg>

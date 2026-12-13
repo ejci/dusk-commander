@@ -1,0 +1,13 @@
+# Git view over a pnpm project: changes, history, a commit.
+left web
+right files
+
+keys cmd-k g
+idle
+snapshot changes
+keys 2
+idle
+snapshot history
+keys home d
+idle
+snapshot commit

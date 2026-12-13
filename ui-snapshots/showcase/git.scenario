@@ -1,0 +1,15 @@
+# The Git view: changes with a diff, then history and a commit.
+left Projects/lumen
+right Downloads
+size 1440x900
+appearance dark
+
+idle
+keys cmd-k g
+idle
+keys down down
+idle
+snapshot changes
+keys 2
+idle
+snapshot history

@@ -1,0 +1,9 @@
+# The light appearance, with a preview open.
+left files
+right web
+appearance light
+
+idle
+keys down down down cmd-shift-v
+idle
+snapshot preview

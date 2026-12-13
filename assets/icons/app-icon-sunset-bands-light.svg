@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <defs>
+    <clipPath id="fb4l-clip">
+      <path d="M 356,100 L 668,100 C 864,100 924,160 924,356 L 924,668 C 924,864 864,924 668,924 L 356,924 C 160,924 100,864 100,668 L 100,356 C 100,160 160,100 356,100 Z"/>
+    </clipPath>
+    <filter id="fb4l-shadow" x="60" y="72" width="904" height="908" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#070A12" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <g filter="url(#fb4l-shadow)">
+    <g clip-path="url(#fb4l-clip)">
+      <rect x="100" y="100" width="409" height="824" fill="#23283B"/>
+      <rect x="509" y="100" width="6" height="824" fill="#181C2B"/>
+      <rect x="515" y="100" width="409" height="824" fill="#EBEEF4"/>
+    </g>
+  </g>
+  <path d="M 356,100.75 L 668,100.75 C 863.25,100.75 923.25,160.75 923.25,356 L 923.25,668 C 923.25,863.25 863.25,923.25 668,923.25 L 356,923.25 C 160.75,923.25 100.75,863.25 100.75,668 L 100.75,356 C 100.75,160.75 160.75,100.75 356,100.75 Z" stroke="#D5DAE4" stroke-width="1.5"/>
+
+  <rect x="192" y="329" width="224" height="54" rx="27" fill="#F4B24E"/>
+  <rect x="192" y="433" width="224" height="54" rx="27" fill="#E87853"/>
+  <rect x="192" y="537" width="224" height="54" rx="27" fill="#B25986"/>
+  <rect x="192" y="641" width="224" height="54" rx="27" fill="#5A6CB8"/>
+  <rect x="608" y="329" width="224" height="54" rx="27" fill="#B0B7C6"/>
+  <rect x="608" y="433" width="224" height="54" rx="27" fill="#B0B7C6"/>
+  <rect x="608" y="537" width="224" height="54" rx="27" fill="#B0B7C6"/>
+  <rect x="608" y="641" width="224" height="54" rx="27" fill="#B0B7C6"/>
+</svg>

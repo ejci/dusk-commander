@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" fill="none">
+  <defs>
+    <linearGradient id="fb3d-lp" x1="304" y1="100" x2="304" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#364A94"/>
+      <stop offset="100%" stop-color="#1F2B5C"/>
+    </linearGradient>
+    <clipPath id="fb3d-clip">
+      <path d="M 356,100 L 668,100 C 864,100 924,160 924,356 L 924,668 C 924,864 864,924 668,924 L 356,924 C 160,924 100,864 100,668 L 100,356 C 100,160 160,100 356,100 Z"/>
+    </clipPath>
+    <clipPath id="fb3d-cl">
+      <rect x="100" y="100" width="408" height="824"/>
+    </clipPath>
+    <clipPath id="fb3d-cr">
+      <rect x="516" y="100" width="408" height="824"/>
+    </clipPath>
+    <filter id="fb3d-shadow" x="60" y="72" width="904" height="908" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+  <g filter="url(#fb3d-shadow)">
+    <g clip-path="url(#fb3d-clip)">
+      <rect x="100" y="100" width="408" height="824" fill="url(#fb3d-lp)"/>
+      <g clip-path="url(#fb3d-cl)">
+        <circle cx="512" cy="924" r="320" fill="#F49650"/>
+      </g>
+      <rect x="508" y="100" width="8" height="824" fill="#131728"/>
+      <rect x="516" y="100" width="408" height="824" fill="#252938"/>
+      <g clip-path="url(#fb3d-cr)">
+        <circle cx="512" cy="924" r="320" fill="#785B50"/>
+      </g>
+    </g>
+  </g>
+  <path d="M 356,100.75 L 668,100.75 C 863.25,100.75 923.25,160.75 923.25,356 L 923.25,668 C 923.25,863.25 863.25,923.25 668,923.25 L 356,923.25 C 160.75,923.25 100.75,863.25 100.75,668 L 100.75,356 C 100.75,160.75 160.75,100.75 356,100.75 Z" stroke="#363B50" stroke-width="1.5"/>
+
+  <rect x="192" y="316" width="224" height="52" rx="26" fill="#FFFFFF"/>
+  <rect x="192" y="412" width="224" height="52" rx="26" fill="#92A5E0"/>
+  <rect x="608" y="316" width="224" height="52" rx="26" fill="#5D667D"/>
+  <rect x="608" y="412" width="224" height="52" rx="26" fill="#5D667D"/>
+</svg>
