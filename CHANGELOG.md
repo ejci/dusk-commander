@@ -6,7 +6,9 @@ All notable changes to Dusk Commander are listed here. The format follows
 
 ## [Unreleased]
 
-The first public version, 0.1.0. Everything below is new.
+## [0.1.0] - 2026-12-13
+
+The first public version. Everything below is new.
 
 ### Files
 - Two panes with tabs, history, quick filter and Jump (`⌘P`) to visited folders and files.
@@ -38,4 +40,5 @@ The first public version, 0.1.0. Everything below is new.
 - Light and dark themes and a choice of app icons.
 - Help → Report a Bug opens a prefilled GitHub issue.
 
-[Unreleased]: https://github.com/ejci/dusk-commander/commits/main
+[Unreleased]: https://github.com/ejci/dusk-commander/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/ejci/dusk-commander/releases/tag/v0.1.0
