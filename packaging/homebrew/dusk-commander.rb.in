@@ -15,7 +15,7 @@ cask "dusk-commander" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Dusk Commander.app"
   binary "#{appdir}/Dusk Commander.app/Contents/MacOS/duskc"
