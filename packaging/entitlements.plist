@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Entitlements for the hardened runtime that notarization requires. Keep this list short:
+     every entry loosens a protection. -->
+<plist version="1.0">
+<dict>
+  <!-- Get Info asks Finder to open its window (via osascript); macOS still asks the user first. -->
+  <key>com.apple.security.automation.apple-events</key><true/>
+</dict>
+</plist>

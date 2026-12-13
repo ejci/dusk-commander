@@ -1,0 +1,5 @@
+# The Rust version CI and every Mac build with, so a new compiler or lint never fails CI by
+# surprise. Raise it on purpose (and fix any new lints) rather than tracking "stable".
+[toolchain]
+channel = "1.95.0"
+components = ["rustfmt", "clippy"]

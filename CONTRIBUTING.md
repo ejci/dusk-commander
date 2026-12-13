@@ -13,7 +13,8 @@ you spend time on it.
 
 ## Building
 
-You need a Mac with Apple silicon, a recent stable Rust and Xcode's command-line tools. GPUI compiles
+You need a Mac with Apple silicon, [rustup](https://rustup.rs) (it installs the Rust version pinned in
+`rust-toolchain.toml`) and Xcode's command-line tools. GPUI compiles
 Metal shaders at build time; if the build can't find the `metal` compiler, run
 `xcodebuild -downloadComponent MetalToolchain`.
 

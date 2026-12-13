@@ -10,3 +10,5 @@ publish.workspace = true
 png = "0.17"
 # Also already in the lockfile: the animated tour in the README.
 gif = "0.14"
+# Also already in the lockfile: reads `cargo metadata` for the third-party licenses.
+serde_json = "1"

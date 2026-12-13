@@ -29,4 +29,5 @@ These pages are generated from the app's source, so they always match the versio
 ## For contributors
 
 - [Testing](testing.md): unit, headless UI and screenshot tests.
+- [Releasing](releasing.md): signing, notarization, GitHub releases and the Homebrew tap.
 - [Writing the docs](STYLE.md): voice and format for these pages.

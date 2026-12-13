@@ -71,6 +71,7 @@ jobs:
           NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
         run: |
           set -euo pipefail
+          trap 'rm -f "$RUNNER_TEMP/cert.p12" "$RUNNER_TEMP/notary.p8"' EXIT
           KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
           KEYCHAIN_PASSWORD="$(uuidgen)"
           echo "$CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
@@ -81,16 +82,9 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" > /dev/null
           security list-keychains -d user -s "$KEYCHAIN"
 
-          APP="target/release/Dusk Commander.app"
-          codesign --force --options runtime --timestamp --sign "$IDENTITY" "$APP"
-          codesign --verify --strict --verbose=2 "$APP"
-
           echo "$NOTARY_KEY_P8" | base64 --decode > "$RUNNER_TEMP/notary.p8"
-          ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/DuskCommander.zip"
-          xcrun notarytool submit "$RUNNER_TEMP/DuskCommander.zip" \
-            --key "$RUNNER_TEMP/notary.p8" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID" --wait
-          xcrun stapler staple "$APP"
-          rm -f "$RUNNER_TEMP/cert.p12" "$RUNNER_TEMP/notary.p8"
+          SIGN_IDENTITY="$IDENTITY" NOTARY_KEY_PATH="$RUNNER_TEMP/notary.p8" \
+            packaging/sign-and-notarize.sh "target/release/Dusk Commander.app"
 
       - name: Package
         run: ditto -c -k --keepParent "target/release/Dusk Commander.app" DuskCommander.zip

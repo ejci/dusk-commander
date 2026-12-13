@@ -159,7 +159,8 @@ filled in, which you can read and edit before you submit it. Ideas and questions
 
 ## Build from source
 
-You need a recent stable Rust (edition 2024) and Xcode's command-line tools.
+You need [rustup](https://rustup.rs) (it installs the Rust version pinned in `rust-toolchain.toml`) and
+Xcode's command-line tools.
 
 ```bash
 git clone https://github.com/ejci/dusk-commander.git

@@ -663,7 +663,7 @@ fn half_size(path: &Path) -> Result<(usize, usize, Vec<u8>), String> {
         }
     }
     // GIF has 1-bit transparency: the rounded corners become fully clear or fully opaque.
-    for px in out.chunks_exact_mut(4) {
+    for px in out.as_chunks_mut::<4>().0 {
         px[3] = if px[3] < 128 { 0 } else { 255 };
     }
     Ok((w, h, out))
