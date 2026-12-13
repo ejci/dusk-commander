@@ -1,2 +1,7 @@
 target/
 .DS_Store
+
+# Signing keys and certificates never belong in the repository.
+*.p12
+*.p8
+*.cer

@@ -61,6 +61,13 @@ a minute or two.
 
 The workflows sign only when these repository secrets exist; without them they still build and test.
 
+[`packaging/setup-release-secrets.sh`](../packaging/setup-release-secrets.sh) does steps 2 and 4 below, and the
+`notarytool store-credentials` step of part 2, in one run once you have the `.p12`, the `.p8` and the tap token:
+
+```bash
+packaging/setup-release-secrets.sh ~/Desktop/DeveloperID.p12 ~/path/AuthKey_KEYID.p8 KEYID ISSUER-ID
+```
+
 1. Export the certificate: in **Keychain Access → login → My Certificates**, right-click
    **Developer ID Application: …**, choose **Export…**, save it as a `.p12` file and give it a password.
 2. Add the secrets. `gh secret set` reads each value from standard input or asks for it, so nothing ends
