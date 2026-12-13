@@ -362,7 +362,8 @@ pub fn show_about(version: &str) {
     if dusk_macos::handoffs_disabled() {
         return;
     }
-    dusk_macos::app_icon::show_about_panel("Dusk Commander", version, COPYRIGHT);
+    let name = if dusk_config::is_dev_build() { "Dusk Commander Dev" } else { "Dusk Commander" };
+    dusk_macos::app_icon::show_about_panel(name, version, COPYRIGHT);
 }
 
 /// Opens an `https` page in the default browser (Report a Bug). Returns whether it opened.

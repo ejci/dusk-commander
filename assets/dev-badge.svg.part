@@ -1,0 +1,3 @@
+<!-- The DEV badge of development builds (Dusk Commander Dev), drawn over any 1024 x 1024 app icon just before </svg>: by `cargo xtask bundle` on the bundle icon, and by the app on the Dock icon. Lines, not text: the Dock icon renderer loads no fonts. -->
+<rect x="232" y="716" width="560" height="176" rx="44" fill="#F08A24" stroke="#212124" stroke-width="10"/>
+<path d="M 362 756 L 362 852 L 400 852 C 434 852 452 832 452 804 C 452 776 434 756 400 756 Z M 548 756 L 486 756 L 486 852 L 548 852 M 486 804 L 536 804 M 580 756 L 621 852 L 662 756" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>

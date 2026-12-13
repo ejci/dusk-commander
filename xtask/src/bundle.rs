@@ -78,14 +78,13 @@ pub fn run(release: bool, dist: bool) -> Result<(), String> {
 }
 
 const ICON_SVG: &str = "assets/icons/app-icon-obsidian-columns-light.svg";
+const DEV_BADGE: &str = "assets/dev-badge.svg.part";
 
 /// The app icon with an orange DEV badge, for development builds.
 fn dev_icon(target: &Path) -> Result<std::path::PathBuf, String> {
     let svg = std::fs::read_to_string(ICON_SVG).map_err(|e| format!("{ICON_SVG}: {e}"))?;
     let end = svg.rfind("</svg>").ok_or("app icon: no </svg>")?;
-    let badge = r##"  <rect x="232" y="716" width="560" height="176" rx="44" fill="#F08A24" stroke="#212124" stroke-width="10"/>
-  <text x="512" y="848" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="800" font-size="136" letter-spacing="14" fill="#FFFFFF">DEV</text>
-"##;
+    let badge = std::fs::read_to_string(DEV_BADGE).map_err(|e| format!("{DEV_BADGE}: {e}"))?;
     let out = target.join("app-icon-dev.svg");
     std::fs::write(&out, format!("{}{badge}{}", &svg[..end], &svg[end..])).map_err(|e| e.to_string())?;
     Ok(out)

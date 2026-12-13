@@ -95,6 +95,13 @@ pub fn prepare_thumbnails<T: 'static>(cx: &mut gpui::Context<T>) {
 static SHOWN: Mutex<Option<(AppIcon, bool)>> = Mutex::new(None);
 
 /// Shows the configured icon in the Dock (rendered on the I/O runtime, set on the main thread).
+/// A development build's DEV badge (the same as on its bundle icon), drawn over `svg`.
+fn with_dev_badge(svg: &[u8]) -> Vec<u8> {
+    const BADGE: &[u8] = include_bytes!("../../../assets/dev-badge.svg.part");
+    let Some(end) = svg.windows(6).rposition(|w| w == b"</svg>") else { return svg.to_vec() };
+    [&svg[..end], BADGE, &svg[end..]].concat()
+}
+
 pub fn apply(cx: &mut App) {
     let general = &AppConfig::config(cx).general;
     let want = (general.app_icon, wants_dark(general.app_icon_style, Theme::get(cx).dark));
@@ -106,7 +113,11 @@ pub fn apply(cx: &mut App) {
         *shown = Some(want);
     }
     let bytes = svg(want.0, want.1);
-    let job = dusk_core::IoRuntime::spawn_blocking(move || dusk_core::launch::render_app_icon(bytes, 512));
+    let dev = dusk_config::is_dev_build();
+    let job = dusk_core::IoRuntime::spawn_blocking(move || {
+        let svg = if dev { with_dev_badge(bytes) } else { bytes.to_vec() };
+        dusk_core::launch::render_app_icon(&svg, 512)
+    });
     cx.spawn(async move |_| {
         if let Ok(Some(png)) = job.await
             && !dusk_core::launch::set_dock_icon(&png)
@@ -115,4 +126,21 @@ pub fn apply(cx: &mut App) {
         }
     })
     .detach();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_icon_renders_with_the_dev_badge() {
+        for (icon, _, _) in AppIcon::OPTIONS {
+            for dark in [false, true] {
+                let plain = dusk_core::launch::render_app_icon(svg(*icon, dark), 64).unwrap();
+                let badged = dusk_core::launch::render_app_icon(&with_dev_badge(svg(*icon, dark)), 64)
+                    .unwrap_or_else(|| panic!("{icon:?} with the badge renders"));
+                assert_ne!(plain, badged, "{icon:?}: the badge shows");
+            }
+        }
+    }
 }
