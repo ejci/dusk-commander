@@ -36,6 +36,8 @@ impl From<bollard::errors::Error> for DockerError {
 #[derive(Default)]
 pub struct Engines {
     clients: Mutex<HashMap<String, (Endpoint, Docker)>>,
+    /// Forwarded sockets of `ssh://` engines reached through [`crate::tunnel`], by name.
+    tunnels: Mutex<HashMap<String, crate::tunnel::Tunnel>>,
 }
 
 impl Engines {
@@ -50,11 +52,29 @@ impl Engines {
         {
             return Ok(d.clone());
         }
-        let docker = connect(endpoint)?
-            .negotiate_version()
-            .await
-            .map_err(|e| DockerError::Unreachable(endpoint.name.clone(), explain(&e)))?;
+        let docker = match connect(endpoint)?.negotiate_version().await {
+            Ok(docker) => docker,
+            // `docker system dial-stdio` failed on the server (often: no `docker` on the PATH of a
+            // non-interactive SSH session): forward the server's socket instead.
+            Err(first) if endpoint.is_ssh() => self.through_tunnel(endpoint).await.map_err(|second| {
+                tracing::debug!(engine = %endpoint.name, %first, "docker dial-stdio over SSH failed");
+                DockerError::Unreachable(endpoint.name.clone(), second)
+            })?,
+            Err(e) => return Err(DockerError::Unreachable(endpoint.name.clone(), explain(&e))),
+        };
         self.clients.lock().unwrap().insert(endpoint.name.clone(), (endpoint.clone(), docker.clone()));
+        Ok(docker)
+    }
+
+    async fn through_tunnel(&self, endpoint: &Endpoint) -> Result<Docker, String> {
+        let tunnel = crate::tunnel::open(&endpoint.host).await?;
+        let docker =
+            Docker::connect_with_unix(&tunnel.local().to_string_lossy(), TIMEOUT_SECS, bollard::API_DEFAULT_VERSION)
+                .map_err(|e| e.to_string())?
+                .negotiate_version()
+                .await
+                .map_err(|e| explain(&e))?;
+        self.tunnels.lock().unwrap().insert(endpoint.name.clone(), tunnel);
         Ok(docker)
     }
 
@@ -79,6 +99,7 @@ impl Engines {
     /// Forget a client (after its engine restarted or went away).
     pub fn forget(&self, name: &str) {
         self.clients.lock().unwrap().remove(name);
+        self.tunnels.lock().unwrap().remove(name);
     }
 }
 

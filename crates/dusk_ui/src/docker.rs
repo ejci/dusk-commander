@@ -1229,7 +1229,7 @@ impl Render for DockerView {
                     })
                     .child({
                         // An engine marked `danger = true` (SPEC §2.9) says so in red.
-                        let danger = crate::config::AppConfig::config(cx).docker.is_danger(&self.engine_name);
+                        let danger = crate::config::AppConfig::config(cx).is_danger_engine(&self.engine_name);
                         div()
                             .px_2()
                             .py(px(1.))

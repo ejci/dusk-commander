@@ -610,6 +610,11 @@ mod tests {
         let tgz = VfsUri::archive(image.clone(), ArchiveFormat::TarGz).with_path(VfsPath::from_bytes("/a"));
         assert_eq!(VfsUri::parse(&tgz.to_bytes()).unwrap(), tgz);
         assert_eq!(tgz.docker_object(), Some((DockerKind::Image, "orbstack", "sha256:2bd2f120")));
+        // An engine on a server opened over SFTP is named after the host.
+        for engine in ["miro@homeserver.lan", "deploy@10.0.0.5:2222", "ssh-box"] {
+            let remote = VfsUri::docker(DockerKind::Container, engine, "web", VfsPath::from_bytes("/srv"));
+            assert_eq!(VfsUri::parse(&remote.to_bytes()).unwrap(), remote, "{engine}");
+        }
         assert!(VfsUri::parse(b"docker://orbstack/bad name/x").is_err());
         assert!(VfsUri::parse(b"docker://orbstack").is_err());
     }

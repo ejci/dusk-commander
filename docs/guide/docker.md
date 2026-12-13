@@ -26,6 +26,19 @@ The engine's name is shown at the top right of the Docker view, as `docker: orbs
 
 An `ssh://` context connects with the `ssh` program on your Mac and your `~/.ssh/config`, as SFTP does. The server's host key must already be in `~/.ssh/known_hosts`: a Docker connection doesn't ask about new keys, and an unknown or changed key fails the connection. Connect once with `ssh` in Terminal to add the key.
 
+### The engine on a server you opened over SFTP
+
+When the active pane shows a server, such as `sftp://miro@homeserver.lan/srv`, `⌘K D` opens the Docker view on
+that server's engine instead of your Mac's. It's named after the host as you typed it (`docker: miro@homeserver.lan`)
+and connects over SSH the same way, so no Docker context is needed. If a context already points at the same
+`ssh://` address, that context is used. `⇧⌘D` lists the servers open in either pane as well, so you can switch
+between your Mac's engine and the server's.
+
+Dusk Commander first runs `docker system dial-stdio` on the server, as the Docker CLI does. If that fails, for
+example on a Mac server where `docker` isn't on the `PATH` of an SSH session, it forwards the server's Docker socket
+over the same SSH connection instead. Either way your user on the server needs access to the engine (on Linux,
+usually membership in the `docker` group).
+
 ## Open the Docker view
 
 Press `⌘K D` ("Docker: Open Docker View"). The view opens in the active pane, and the folder goes into the tab's back history, so `⎋` or `⌘[` returns to it. Press `⌘K D` again to close the view.
@@ -236,7 +249,8 @@ Mark an engine as dangerous, such as a context that points at production, in `co
 danger = true
 ```
 
-The name is the engine's name as the Docker view shows it after `docker:`. Settings → Docker lists the dangerous engines; to change them, click **Edit in config.toml**.
+The name is the engine's name as the Docker view shows it after `docker:`. The engine on a server you opened over
+SFTP is also dangerous when the server is: a `[ssh.hosts.<host>]` entry with `danger = true` covers both. Settings → Docker lists the dangerous engines; to change them, click **Edit in config.toml**.
 
 For a dangerous engine:
 

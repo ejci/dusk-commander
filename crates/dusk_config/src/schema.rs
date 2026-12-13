@@ -139,6 +139,15 @@ pub struct Config {
     pub commands: Vec<CustomCommand>,
 }
 
+impl Config {
+    /// Whether a Docker engine is marked dangerous: its own `[docker.contexts.<name>]` entry,
+    /// or, for the engine on a server opened over SFTP (named after the host), the host's
+    /// `[ssh.hosts.<host>]` entry.
+    pub fn is_danger_engine(&self, engine: &str) -> bool {
+        self.docker.is_danger(engine) || self.ssh.is_danger(engine)
+    }
+}
+
 impl Default for Config {
     fn default() -> Self {
         Self {
@@ -580,5 +589,13 @@ mod tests {
         assert_eq!(get(&c, "general.restore_session"), Some(crate::Value::Bool(true)));
         assert_eq!(get(&c, "keymap.profile"), Some(crate::Value::Str("default-macos".into())));
         assert_eq!(get(&c, "nope.x"), None);
+    }
+
+    #[test]
+    fn a_dangerous_ssh_host_makes_its_docker_engine_dangerous() {
+        let mut c = Config::default();
+        c.ssh.hosts.insert("deploy@prod".into(), SshHost { danger: true });
+        assert!(c.is_danger_engine("deploy@prod"));
+        assert!(!c.is_danger_engine("orbstack"));
     }
 }

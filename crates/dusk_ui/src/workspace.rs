@@ -838,7 +838,7 @@ impl Workspace {
             let cfg = crate::config::AppConfig::config(cx);
             location
                 .docker_object()
-                .and_then(|(_, engine, _)| cfg.docker.is_danger(engine).then(|| engine.to_string()))
+                .and_then(|(_, engine, _)| cfg.is_danger_engine(engine).then(|| engine.to_string()))
                 .or_else(|| location.ssh_host().and_then(|h| cfg.ssh.is_danger(h).then(|| h.to_string())))
         };
         let dialog = cx.new(|cx| BatchRename::new(items, existing, parent, case_sensitive, remote, danger_host, cx));

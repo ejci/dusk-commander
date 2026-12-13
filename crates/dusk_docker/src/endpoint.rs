@@ -6,6 +6,8 @@
 //! `~/.ssh/config`, agent and known_hosts as SFTP. Its default host-key policy trusts unseen
 //! hosts (`KnownHosts::Add`); Dusk Commander always passes `KnownHosts::Strict`, so an unknown or changed
 //! host key fails the connection exactly as it does for SFTP (AGENTS.md safety rule).
+//! When `docker system dial-stdio` can't run on the server, `crate::tunnel` forwards the
+//! server's socket through the same `ssh` instead.
 
 use std::path::{Path, PathBuf};
 
@@ -113,12 +115,50 @@ fn sockets(home: &Path, var_run: &Path) -> Vec<Endpoint> {
 pub fn discover() -> Vec<Endpoint> {
     // UI tests run hermetically: only the contexts in their own DOCKER_CONFIG, never an
     // engine socket on this Mac.
-    if std::env::var_os("DUSKC_DOCKER_DISCOVERY").is_some_and(|v| v == "config") {
+    let mut out = if std::env::var_os("DUSKC_DOCKER_DISCOVERY").is_some_and(|v| v == "config") {
         let mut out = contexts(&docker_config_dir());
         out.retain(Endpoint::available);
-        return out;
+        out
+    } else {
+        discover_in(&docker_config_dir(), &home(), Path::new("/var/run"))
+    };
+    with_servers(&mut out);
+    out
+}
+
+/// Engines on servers opened over SFTP this session (`for_ssh_host`), after the rest.
+static SERVERS: std::sync::Mutex<Vec<Endpoint>> = std::sync::Mutex::new(Vec::new());
+
+fn with_servers(out: &mut Vec<Endpoint>) {
+    for e in SERVERS.lock().unwrap().iter() {
+        if !out.iter().any(|o| o.name == e.name || o.host == e.host) {
+            out.push(e.clone());
+        }
     }
-    discover_in(&docker_config_dir(), &home(), Path::new("/var/run"))
+}
+
+/// The Docker engine on the server an `sftp://<host>` location is on (`host` as in the
+/// location: an `~/.ssh/config` alias or `user@host[:port]`): a Docker context that already
+/// points there, else an `ssh://<host>` engine named after the host. It goes through the same
+/// `ssh`, configuration and host keys as SFTP, and stays in `discover()` for the session.
+pub fn for_ssh_host(host: &str) -> Endpoint {
+    let all = discover();
+    server_endpoint(host, &all)
+}
+
+fn server_endpoint(host: &str, all: &[Endpoint]) -> Endpoint {
+    let target = format!("ssh://{host}");
+    if let Some(e) = all.iter().find(|e| e.host == target) {
+        return e.clone();
+    }
+    // A context (or socket) already uses the host's name for something else.
+    let name = if all.iter().any(|e| e.name == host) { format!("ssh-{host}") } else { host.to_string() };
+    let endpoint = Endpoint { name, host: target, description: format!("Docker on {host} over SSH") };
+    let mut servers = SERVERS.lock().unwrap();
+    if !servers.contains(&endpoint) {
+        servers.push(endpoint.clone());
+    }
+    endpoint
 }
 
 fn discover_in(config: &Path, home: &Path, var_run: &Path) -> Vec<Endpoint> {
@@ -172,5 +212,25 @@ mod tests {
         // The OrbStack socket already has a context; a missing socket and tcp:// are left out.
         assert_eq!(names, ["orb", "prod"]);
         assert!(found[1].is_ssh());
+    }
+
+    #[test]
+    fn an_sftp_host_gets_its_own_ssh_engine_unless_a_context_points_there() {
+        let context =
+            Endpoint { name: "prod".into(), host: "ssh://deploy@prod.example.com".into(), description: "prod".into() };
+        let local = Endpoint { name: "box".into(), host: "unix:///tmp/x.sock".into(), description: String::new() };
+        let all = vec![context.clone(), local];
+
+        assert_eq!(server_endpoint("deploy@prod.example.com", &all), context);
+
+        let new = server_endpoint("miro@homeserver.lan", &all);
+        assert_eq!(new.name, "miro@homeserver.lan");
+        assert_eq!(new.host, "ssh://miro@homeserver.lan");
+        let mut listed = all.clone();
+        with_servers(&mut listed);
+        assert!(listed.contains(&new));
+
+        // A name taken by another engine gets a suffix.
+        assert_eq!(server_endpoint("box", &all).name, "ssh-box");
     }
 }

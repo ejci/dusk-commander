@@ -6,6 +6,12 @@ All notable changes to Dusk Commander are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The Docker view on a server opened over SFTP shows that server's engine, over the same SSH connection.
+  `⇧⌘D` lists the servers open in either pane. This works on Mac servers too, where `docker` isn't on the
+  `PATH` of an SSH session: the server's Docker socket is forwarded instead.
+
 ## [0.1.0] - 2026-12-13
 
 The first public version. Everything below is new.

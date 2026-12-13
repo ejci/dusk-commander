@@ -40,8 +40,22 @@ impl DockerState {
 
 impl Workspace {
     pub(crate) fn refresh_docker_engines(&mut self, cx: &mut Context<Self>) {
+        // Servers open in either pane over SFTP are offered too (their engine over SSH).
+        let servers: Vec<String> = [&self.left, &self.right]
+            .iter()
+            .filter_map(|p| p.read(cx).location().ssh_host().map(str::to_string))
+            .collect();
         cx.spawn(async move |this, cx| {
-            let Ok(found) = IoRuntime::spawn_blocking(dusk_docker::endpoint::discover).await else { return };
+            let Ok(found) = IoRuntime::spawn_blocking(move || {
+                for host in &servers {
+                    dusk_docker::endpoint::for_ssh_host(host);
+                }
+                dusk_docker::endpoint::discover()
+            })
+            .await
+            else {
+                return;
+            };
             let list: Vec<(String, String)> = found.into_iter().map(|e| (e.name, e.description)).collect();
             let _ = this.update(cx, |ws, cx| {
                 if *ws.docker.engines != list {
@@ -55,6 +69,15 @@ impl Workspace {
 
     /// The engine to open: `docker.engine` from config.toml, else the Docker CLI's current
     /// context, else the first engine found.
+    /// The engine on the server `host` (an SFTP location's host), when its name can be part of
+    /// a location (`valid_docker_name`).
+    pub(crate) async fn server_engine(host: String) -> Option<String> {
+        IoRuntime::spawn_blocking(move || dusk_docker::endpoint::for_ssh_host(&host).name)
+            .await
+            .ok()
+            .filter(|name| dusk_vfs::valid_docker_name(name))
+    }
+
     pub(crate) async fn pick_engine(configured: String) -> Option<String> {
         IoRuntime::spawn_blocking(move || {
             let all = dusk_docker::endpoint::discover();
@@ -150,10 +173,13 @@ impl Workspace {
             (p.fs(), p.location().clone())
         };
         let pane_weak = pane.downgrade();
+        let server = location.ssh_host().map(str::to_string);
         cx.spawn_in(window, async move |this, cx| {
-            let engine = match engine {
-                Some(e) => Some(e),
-                None => Self::pick_engine(configured).await,
+            let engine = match (engine, server) {
+                (Some(e), _) => Some(e),
+                // On a server opened over SFTP: the Docker engine on that server.
+                (None, Some(host)) => Self::server_engine(host).await,
+                (None, None) => Self::pick_engine(configured).await,
             };
             let project = if with_project && location.is_local() {
                 IoRuntime::spawn(async move {

@@ -215,7 +215,7 @@ impl DangerGuard {
 
     /// For an action in a Docker engine marked dangerous.
     pub(crate) fn for_engine(engine: &str, cx: &mut Context<Workspace>) -> Option<Self> {
-        AppConfig::config(cx).docker.is_danger(engine).then(|| Self::new(engine, cx))
+        AppConfig::config(cx).is_danger_engine(engine).then(|| Self::new(engine, cx))
     }
 
     fn typed(&self, cx: &App) -> bool {

@@ -9,6 +9,7 @@ pub mod exec;
 pub mod image_fs;
 pub mod live;
 pub mod provider;
+pub mod tunnel;
 pub mod volume_fs;
 
 pub use client::{DockerError, Engines, Snapshot};

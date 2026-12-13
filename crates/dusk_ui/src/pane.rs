@@ -2017,7 +2017,7 @@ impl Pane {
     pub fn is_danger(&self, cx: &App) -> bool {
         let config = AppConfig::config(cx);
         if let Some((_, engine, _)) = self.location().docker_object() {
-            return config.docker.is_danger(engine);
+            return config.is_danger_engine(engine);
         }
         self.location().ssh_host().is_some_and(|h| config.ssh.is_danger(h))
     }
