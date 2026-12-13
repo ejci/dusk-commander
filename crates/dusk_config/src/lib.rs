@@ -20,13 +20,27 @@ pub use keymap::{KeyOverride, KeymapFile};
 pub use schema::*;
 pub use theme::{Palette, Theme, ThemeAppearance};
 
-/// `~/.config/duskc`, or `$DUSKC_CONFIG_DIR` (tests, benchmarks, a throwaway profile).
+static DEV_BUILD: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Marks this process as a development build (`Dusk Commander Dev.app`, or `duskc` run from
+/// `target/`), set once at startup: it keeps its settings, session, caches and logs apart from
+/// the installed app's, so the two never mix.
+pub fn set_dev_build() {
+    DEV_BUILD.store(true, Ordering::Relaxed);
+}
+
+pub fn is_dev_build() -> bool {
+    DEV_BUILD.load(Ordering::Relaxed)
+}
+
+/// `~/.config/duskc` (`~/.config/duskc-dev` for a development build), or `$DUSKC_CONFIG_DIR`
+/// (tests, benchmarks, a throwaway profile).
 pub fn config_dir() -> PathBuf {
     if let Some(dir) = std::env::var_os("DUSKC_CONFIG_DIR") {
         return PathBuf::from(dir);
     }
     let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/"));
-    home.join(".config/duskc")
+    home.join(if is_dev_build() { ".config/duskc-dev" } else { ".config/duskc" })
 }
 
 pub fn config_file(dir: &Path) -> PathBuf {

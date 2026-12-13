@@ -13,6 +13,7 @@ unicode-normalization.workspace = true
 regex.workspace = true
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 dusk_vfs.workspace = true
+dusk_config.workspace = true
 tokio = { workspace = true, features = ["process", "net"] }
 tracing.workspace = true
 dusk_macos.workspace = true

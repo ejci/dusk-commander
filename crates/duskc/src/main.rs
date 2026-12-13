@@ -22,7 +22,11 @@ fn main() -> ExitCode {
         return ExitCode::from(code as u8);
     }
     dusk_core::metrics::mark_process_start();
-    migrate_from_kova();
+    if is_dev_build() {
+        dusk_config::set_dev_build();
+    } else {
+        migrate_from_kova();
+    }
     // The configuration and session are small files read once before the first window
     // exists; after launch every read goes through the I/O runtime.
     let config = dusk_config::load(&dusk_config::config_dir(), None);
@@ -109,6 +113,19 @@ fn resolve(arg: &std::ffi::OsStr) -> Result<VfsUri, String> {
     }
     let path = std::fs::canonicalize(arg).map_err(|e| e.to_string())?;
     Ok(VfsUri::local(path))
+}
+
+/// A development build: `Dusk Commander Dev.app` (`cargo xtask bundle` without `--dist`), or a
+/// bare `duskc` from Cargo's `target/` folder. It keeps its own settings and data (see
+/// `dusk_config::set_dev_build`); its own bundle identifier keeps its macOS permissions apart.
+/// The Homebrew `duskc` command is a link into the installed app, so it resolves to that.
+fn is_dev_build() -> bool {
+    let Ok(exe) = std::env::current_exe().and_then(std::fs::canonicalize) else { return false };
+    let plist = exe.parent().and_then(Path::parent).map(|contents| contents.join("Info.plist"));
+    if let Some(plist) = plist.filter(|p| p.is_file()) {
+        return std::fs::read_to_string(plist).is_ok_and(|t| t.contains("<string>ejci.app.duskcommander.dev</string>"));
+    }
+    exe.components().any(|c| c.as_os_str() == "target")
 }
 
 /// The app was called Kova until 2026-12-12: move its settings and session to the new

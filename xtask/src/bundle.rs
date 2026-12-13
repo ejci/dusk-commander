@@ -1,12 +1,28 @@
-//! `cargo xtask bundle [--release]` wraps the `duskc` binary in `target/<profile>/Dusk Commander.app` so macOS
-//! treats it as a regular app (Dock icon, Accessibility, Full Disk Access). It also writes
+//! `cargo xtask bundle [--release] [--dist]` wraps the `duskc` binary in an app bundle so macOS
+//! treats it as a regular app (Dock icon, Accessibility, Full Disk Access).
+//!
+//! Without `--dist` it builds `target/<profile>/Dusk Commander Dev.app`: its own name, bundle
+//! identifier (`ejci.app.duskcommander.dev`) and an icon with a DEV badge, so it can't be confused with
+//! the installed app, and macOS keeps its permissions apart. `duskc` sees the identifier and keeps
+//! its settings and data in separate folders too. `--dist` builds the real `Dusk Commander.app`
+//! (releases, CI). It also writes
 //! `Resources/ThirdPartyLicenses.txt`, the license notices of every crate in the binary. Signing and
 //! notarization: `packaging/sign-and-notarize.sh` (docs/releasing.md).
 
 use std::path::Path;
 use std::process::Command;
 
-pub fn run(release: bool) -> Result<(), String> {
+/// The bundle's name and identifier.
+pub fn names(dist: bool) -> (&'static str, &'static str) {
+    if dist {
+        ("Dusk Commander", "ejci.app.duskcommander")
+    } else {
+        ("Dusk Commander Dev", "ejci.app.duskcommander.dev")
+    }
+}
+
+pub fn run(release: bool, dist: bool) -> Result<(), String> {
+    let (name, id) = names(dist);
     let profile = if release { "release" } else { "debug" };
     let mut build = Command::new(std::env::var("CARGO").unwrap_or_else(|_| "cargo".into()));
     build.args(["build", "-p", "duskc"]);
@@ -19,14 +35,16 @@ pub fn run(release: bool) -> Result<(), String> {
     }
 
     let target = Path::new("target").join(profile);
-    let app = target.join("Dusk Commander.app/Contents");
+    let bundle = target.join(format!("{name}.app"));
+    let app = bundle.join("Contents");
     std::fs::create_dir_all(app.join("MacOS")).map_err(|e| e.to_string())?;
     // A new file, not an overwrite: macOS caches a binary's code signature per file, and
     // rewriting a signed binary in place gets the next launch killed (SIGKILL, exit 137).
     let _ = std::fs::remove_file(app.join("MacOS/duskc"));
     std::fs::copy(target.join("duskc"), app.join("MacOS/duskc")).map_err(|e| e.to_string())?;
     std::fs::create_dir_all(app.join("Resources")).map_err(|e| e.to_string())?;
-    make_icns(Path::new(ICON_SVG), &target, &app.join("Resources/Dusk Commander.icns"))?;
+    let svg = if dist { ICON_SVG.into() } else { dev_icon(&target)? };
+    make_icns(&svg, &target, &app.join("Resources/Dusk Commander.icns"))?;
     third_party_licenses(&app.join("Resources/ThirdPartyLicenses.txt"))?;
     let version = env!("CARGO_PKG_VERSION");
     let plist = format!(
@@ -34,10 +52,10 @@ pub fn run(release: bool) -> Result<(), String> {
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>Dusk Commander</string>
+  <key>CFBundleName</key><string>{name}</string>
   <key>NSHumanReadableCopyright</key><string>Copyright © 2026 Miroslav Magda. Licensed under the Apache License 2.0.</string>
-  <key>CFBundleDisplayName</key><string>Dusk Commander</string>
-  <key>CFBundleIdentifier</key><string>ejci.app.duskcommander</string>
+  <key>CFBundleDisplayName</key><string>{name}</string>
+  <key>CFBundleIdentifier</key><string>{id}</string>
   <key>CFBundleExecutable</key><string>duskc</string>
   <key>CFBundleIconFile</key><string>Dusk Commander</string>
   <key>CFBundlePackageType</key><string>APPL</string>
@@ -53,13 +71,25 @@ pub fn run(release: bool) -> Result<(), String> {
 "#
     );
     std::fs::write(app.join("Info.plist"), plist).map_err(|e| e.to_string())?;
-    sign_locally(&target.join("Dusk Commander.app"));
-    register(&target.join("Dusk Commander.app"));
-    println!("{}", target.join("Dusk Commander.app").display());
+    sign_locally(&bundle);
+    register(&bundle);
+    println!("{}", bundle.display());
     Ok(())
 }
 
 const ICON_SVG: &str = "assets/icons/app-icon-obsidian-columns-light.svg";
+
+/// The app icon with an orange DEV badge, for development builds.
+fn dev_icon(target: &Path) -> Result<std::path::PathBuf, String> {
+    let svg = std::fs::read_to_string(ICON_SVG).map_err(|e| format!("{ICON_SVG}: {e}"))?;
+    let end = svg.rfind("</svg>").ok_or("app icon: no </svg>")?;
+    let badge = r##"  <rect x="232" y="716" width="560" height="176" rx="44" fill="#F08A24" stroke="#212124" stroke-width="10"/>
+  <text x="512" y="848" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="800" font-size="136" letter-spacing="14" fill="#FFFFFF">DEV</text>
+"##;
+    let out = target.join("app-icon-dev.svg");
+    std::fs::write(&out, format!("{}{badge}{}", &svg[..end], &svg[end..])).map_err(|e| e.to_string())?;
+    Ok(out)
+}
 
 /// Renders the SVG app icon into every size macOS wants and packs it with `iconutil`.
 /// Uses only tools that ship with macOS (`sips`, `iconutil`).

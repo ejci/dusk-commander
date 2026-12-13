@@ -5,8 +5,11 @@ published on GitHub Releases and in the Homebrew tap. Parts 1–3 are set up onc
 
 What runs where:
 
-- `cargo xtask bundle --release` builds `target/release/Dusk Commander.app`, with the license notices of
-  every dependency in `Contents/Resources/ThirdPartyLicenses.txt`.
+- `cargo xtask bundle --release --dist` builds `target/release/Dusk Commander.app`, with the license notices
+  of every dependency in `Contents/Resources/ThirdPartyLicenses.txt`. Without `--dist` it builds
+  `Dusk Commander Dev.app` instead: a DEV badge on the icon, its own bundle identifier
+  (`ejci.app.duskcommander.dev`) and its own settings and data folders (`~/.config/duskc-dev`,
+  `~/Library/…/Dusk Commander Dev`), so a development build never mixes with the installed app. Never ship it.
   On a Mac with a Developer ID certificate it also signs the build with it (no notarization), so macOS
   keeps privacy permissions such as Local Network across rebuilds; set `DUSKC_NO_SIGN=1` to skip that.
 - [`packaging/sign-and-notarize.sh`](../packaging/sign-and-notarize.sh) signs the app with the hardened
@@ -51,7 +54,7 @@ Notarization uses an App Store Connect API key, so no Apple ID password is store
 Try the whole thing locally before touching CI:
 
 ```bash
-cargo xtask bundle --release
+cargo xtask bundle --release --dist
 SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" NOTARY_PROFILE=duskc \
   packaging/sign-and-notarize.sh "target/release/Dusk Commander.app"
 ```

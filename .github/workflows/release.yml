@@ -45,7 +45,7 @@ jobs:
         run: xcrun -f metal || xcodebuild -downloadComponent MetalToolchain
 
       - name: Build Dusk Commander.app
-        run: cargo xtask bundle --release
+        run: cargo xtask bundle --release --dist
 
       - name: Sign and notarize
         if: ${{ env.HAS_SIGNING == 'true' }}

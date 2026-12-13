@@ -12,7 +12,7 @@ const BUDGET: f64 = 1.10;
 const TIMEOUT: Duration = Duration::from_secs(10);
 
 pub fn run(runs: usize) -> Result<(), String> {
-    crate::bundle::run(true)?;
+    crate::bundle::run(true, false)?;
     let floor = Path::new("target/release/startup-floor");
     let status = Command::new("xcrun")
         .args(["swiftc", "-O", "xtask/startup/floor.swift", "-o"])
@@ -22,7 +22,7 @@ pub fn run(runs: usize) -> Result<(), String> {
     if !status.success() {
         return Err("swiftc failed".into());
     }
-    let duskc = Path::new("target/release/Dusk Commander.app/Contents/MacOS/duskc");
+    let duskc = Path::new("target/release/Dusk Commander Dev.app/Contents/MacOS/duskc");
     let root = std::env::current_dir().map_err(|e| e.to_string())?;
 
     // Interleaved, so drift in system load affects both equally. The first launch of each warms

@@ -166,8 +166,11 @@ Xcode's command-line tools.
 git clone https://github.com/ejci/dusk-commander.git
 cd dusk-commander
 cargo run -p xtask -- bundle --release
-open "target/release/Dusk Commander.app"
+open "target/release/Dusk Commander Dev.app"
 ```
+
+This builds **Dusk Commander Dev**, with a DEV badge on its icon. It has its own settings (`~/.config/duskc-dev`),
+session, logs and macOS permissions, so it never mixes with an installed Dusk Commander.
 
 [Testing](docs/testing.md) describes the unit, UI and screenshot tests.
 

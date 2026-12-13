@@ -1,6 +1,6 @@
 //! Developer tasks. `cargo xtask fixture <dir> [count]` creates a benchmark folder with
 //! `count` entries (default 1,000; pass 100000 for the M1 exit criteria, SPEC §5).
-//! `cargo xtask bundle [--release]` builds `Dusk Commander.app`.
+//! `cargo xtask bundle [--release] [--dist]` builds `Dusk Commander Dev.app` (`Dusk Commander.app` with `--dist`).
 //! `cargo xtask startup [runs]` checks the M1 cold-start budget against a bare AppKit app.
 //! `cargo xtask scroll [count]` checks that scrolling drops no frames (RAM disk, default 100,000).
 //! `cargo xtask cancel` checks that cancelling a multi-GB copy stops within 200 ms (RAM disk).
@@ -83,16 +83,18 @@ fn main() -> ExitCode {
                 ExitCode::FAILURE
             }
         },
-        Some("bundle") => match bundle::run(args.iter().any(|a| a == "--release")) {
-            Ok(()) => ExitCode::SUCCESS,
-            Err(e) => {
-                eprintln!("xtask: {e}");
-                ExitCode::FAILURE
+        Some("bundle") => {
+            match bundle::run(args.iter().any(|a| a == "--release"), args.iter().any(|a| a == "--dist")) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(e) => {
+                    eprintln!("xtask: {e}");
+                    ExitCode::FAILURE
+                }
             }
-        },
+        }
         _ => {
             eprintln!(
-                "usage: cargo xtask fixture <dir> [count] | bundle [--release] | startup [runs] | scroll [count] | cancel | archive | ui-snapshots [--update] [--no-build] [name…] | readme-shots [--no-build] [name…]"
+                "usage: cargo xtask fixture <dir> [count] | bundle [--release] [--dist] | startup [runs] | scroll [count] | cancel | archive | ui-snapshots [--update] [--no-build] [name…] | readme-shots [--no-build] [name…]"
             );
             ExitCode::from(2)
         }

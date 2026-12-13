@@ -1805,6 +1805,7 @@ dependencies = [
  "blake3",
  "bytes",
  "chrono",
+ "dusk_config",
  "dusk_macos",
  "dusk_vfs",
  "grep-matcher",

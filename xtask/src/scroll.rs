@@ -14,13 +14,13 @@ const RAM_DISK_SECTORS: u64 = 2 * 1024 * 1024;
 use crate::ramdisk::RamDisk;
 
 pub fn run(count: usize) -> Result<(), String> {
-    crate::bundle::run(true)?;
+    crate::bundle::run(true, false)?;
     let disk = RamDisk::attach(RAM_DISK_SECTORS)?;
     let dir = disk.mount.join("bench");
     crate::fixture(&dir, count).map_err(|e| format!("fixture: {e}"))?;
     println!("created {count} entries on a RAM disk");
 
-    let mut cmd = Command::new("target/release/Dusk Commander.app/Contents/MacOS/duskc");
+    let mut cmd = Command::new("target/release/Dusk Commander Dev.app/Contents/MacOS/duskc");
     crate::bench_profile(&mut cmd)?;
     let mut child = cmd
         .arg(&dir)
