@@ -6,6 +6,8 @@ All notable changes to Dusk Commander are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-13
+
 ### Added
 
 - The Docker view on a server opened over SFTP shows that server's engine, over the same SSH connection.
@@ -46,5 +48,6 @@ The first public version. Everything below is new.
 - Light and dark themes and a choice of app icons.
 - Help → Report a Bug opens a prefilled GitHub issue.
 
-[Unreleased]: https://github.com/ejci/dusk-commander/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ejci/dusk-commander/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/ejci/dusk-commander/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/ejci/dusk-commander/releases/tag/v0.1.0
